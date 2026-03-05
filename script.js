@@ -12,7 +12,6 @@ function increaseLoader(){
     downloadBtn.textContent = "Download Now"
     let loaderPercent = 0;
     let randomTime = Math.floor(Math.random() * (100 + 1 - 50)) + 50;
-    console.log(`Your song.mp3 downloaded in ${randomTime/10}s`);
     downloadBtn.pointerEvents = "none";
 
    let loaderInc =  setInterval(()=>{
