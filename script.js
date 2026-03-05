@@ -1,38 +1,38 @@
-const inner = document.querySelector(".inner");
+const text = document.querySelector(".card p");
 const outer = document.querySelector(".outer");
-const downloadBtn = document.querySelector(".download");
-const percent = document.querySelector(".container h2")
-const innerPercent = document.querySelector(".inner h4");
-const progressText = document.querySelector("main p");
+const inner = document.querySelector(".inner");
+const percent = document.querySelector(".inner h4");
+const btn = document.querySelector(".download");
 
 
-downloadBtn.addEventListener("click", increaseLoader);
+btn.addEventListener("click", increasePercent);
 
-function increaseLoader(){
+
+function increasePercent(){
+
+    buttonStyle();
+
     outer.style.height = "20px";
-    innerPercent.style.display = "block";
-    percent.style.opacity = 1;
-    downloadBtn.textContent = "Download Now"
-    let loaderPercent = 0;
-    let randomTime = Math.floor(Math.random() * (100 + 1 - 50)) + 50;
-    downloadBtn.pointerEvents = "none";
+    percent.style.display = "block";
 
-   let loaderInc =  setInterval(()=>{
+    let randomTime = Math.floor(Math.random() * (100 + 1 - 50)) + 50;
+    let loaderPercent = 0;
+
+    let increment = setInterval(()=>{
         loaderPercent++;
-        percent.textContent = loaderPercent + "%"
-        innerPercent.textContent = loaderPercent + "%"
+        percent.textContent = loaderPercent + "%";
         inner.style.width = loaderPercent + "%";
-        downloadBtn.textContent = "Downloading..."
-        downloadBtn.style.pointerEvents = "none";
-        downloadBtn.style.backgroundColor = "rgba(84, 133, 11, 0.32)"
-    }, randomTime);
+    }, randomTime)
 
     setTimeout(()=>{
-        clearInterval(loaderInc);
-        downloadBtn.textContent = "Downloaded";
-        
-        progressText.innerHTML = `Your <span>song.mp3</span> downloaded in ${randomTime/10}s`;
+        clearInterval(increment);
+        btn.textContent = "Downloaded";
+        text.innerHTML = `Your <span>song.mp3</span> downloaded in ${randomTime/10}`;
     }, randomTime*100)
+}
 
-
+function buttonStyle(){
+    btn.style.pointerEvents = 'none';
+    btn.style.opacity = 0.5;
+    btn.textContent = "Downloading";
 }
