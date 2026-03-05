@@ -1,4 +1,5 @@
 const inner = document.querySelector(".inner");
+const outer = document.querySelector(".outer");
 const downloadBtn = document.querySelector(".download");
 const percent = document.querySelector(".container h2")
 const innerPercent = document.querySelector(".inner h4");
@@ -8,7 +9,9 @@ const progressText = document.querySelector("main p");
 downloadBtn.addEventListener("click", increaseLoader);
 
 function increaseLoader(){
+    outer.style.height = "20px";
     innerPercent.style.display = "block";
+    percent.style.opacity = 1;
     downloadBtn.textContent = "Download Now"
     let loaderPercent = 0;
     let randomTime = Math.floor(Math.random() * (100 + 1 - 50)) + 50;

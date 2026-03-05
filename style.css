@@ -21,14 +21,14 @@ main{
 }
 .card{
     width: 400px;
-    height: 250px;
+    height: 180px;
     background-color: #fafafa;
     border-radius: 10px;
     padding: 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    gap: 20px;
 }
 .card p{
     color: black;
@@ -40,10 +40,11 @@ main{
     color: blue;
 }
 .outer{
-    height: 20px;
+    height: 0px;
     width: 100%;
     background-color: rgb(164, 164, 164);
     border-radius: 50px;
+    /* opacity: 0; */
 }
 .inner{
     width: 0%;
@@ -69,6 +70,7 @@ main{
     font-size: 2.5rem;
     font-weight: 600;
     color: black;
+    opacity: 0;
 }
 .container .download{
     padding: 8px 20px;
